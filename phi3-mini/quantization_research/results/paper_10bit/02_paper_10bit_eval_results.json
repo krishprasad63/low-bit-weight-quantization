@@ -1,0 +1,187 @@
+{
+  "format": {
+    "sign_bits": 1,
+    "exponent_bits": 5,
+    "mantissa_bits": 4,
+    "total_bits": 10,
+    "estimated_weight_memory_reduction_vs_32bit_percent": 68.75,
+    "estimated_weight_memory_reduction_vs_bf16_percent": 37.5
+  },
+  "load_mode": "gpu",
+  "eval_device": "cuda:0",
+  "quant_compute_device": "cuda:0",
+  "baseline_summary": {
+    "loss": {
+      "mean_loss": 2.946197843551636,
+      "mean_perplexity": 22.804433895060658,
+      "total_seconds": 2.3758612999972684
+    },
+    "generation": {
+      "mean_tokens_per_second": 10.002540948196398,
+      "total_new_tokens": 480,
+      "total_seconds": 48.66196990000026
+    }
+  },
+  "quantized_summary": {
+    "loss": {
+      "mean_loss": 2.9553247451782227,
+      "mean_perplexity": 22.581268056853936,
+      "total_seconds": 0.6797985000011977
+    },
+    "generation": {
+      "mean_tokens_per_second": 9.901029255286925,
+      "total_new_tokens": 480,
+      "total_seconds": 48.64528049999899
+    }
+  },
+  "deltas": {
+    "mean_loss_delta": 0.009126901626586914,
+    "mean_perplexity_delta": -0.22316583820672165,
+    "generation_tokens_per_second_delta": -0.10151169290947237
+  },
+  "quantization_apply_summary": {
+    "linear_layers_quantized": 129,
+    "seconds": 187.16428129999986
+  },
+  "reconstruction_error_mean": {
+    "mse": 2.7712492493029714e-07,
+    "mae": 0.0003435605580335512,
+    "relative_mae_vs_mean_abs_weight": 0.011272036913938466,
+    "max_abs_error": 0.020591085271317828,
+    "zero_fraction_after_quant": 0.0006678223351825231
+  },
+  "baseline_generations": [
+    {
+      "prompt": "Explain quantization in deep learning in one concise paragraph.",
+      "new_tokens": 120,
+      "seconds": 12.209006099999897,
+      "tokens_per_second": 9.828809897965488,
+      "answer": "Quantization in deep learning refers to the process of reducing the precision of the numbers used to represent model parameters and activations, typically from floating-point to lower-bit integers. This is done to decrease the model size and speed up inference, making it more suitable for deployment on resource-constrained devices like mobile phones or embedded systems. By using fewer bits, the memory footprint and computational requirements are reduced, which can lead to faster processing times and lower power consumption. However, it's crucial to balance the level of quantization to maintain the model's accuracy, as excess"
+    },
+    {
+      "prompt": "Give three practical reasons why lower-bit neural network weights can reduce power usage.",
+      "new_tokens": 120,
+      "seconds": 10.571898300000612,
+      "tokens_per_second": 11.350846990269766,
+      "answer": "Lower-bit neural network weights can reduce power usage for several practical reasons:\n\n1. Reduced memory requirements: Lower-bit weights require less memory to store, which can lead to lower power consumption. This is because memory accesses consume power, and fewer memory accesses are needed to store and retrieve lower-bit weights.\n\n2. Faster computation: Lower-bit weights can be processed more quickly by the hardware, which can lead to faster computation times and lower power usage. This is because the hardware can perform operations on lower-bit weights more efficiently, requiring fewer clock"
+    },
+    {
+      "prompt": "What is the difference between exponent bits and mantissa bits in floating point representation?",
+      "new_tokens": 120,
+      "seconds": 14.530102400000033,
+      "tokens_per_second": 8.258716745175844,
+      "answer": "In floating point representation, the difference between exponent bits and mantissa bits is fundamental to how numbers are stored and manipulated in computers. Here's a detailed explanation:\n\n### Floating Point Representation\n\nFloating point representation is a way to model real numbers within the finite precision of computer arithmetic. It's based on scientific notation, where a number is represented by a significand (or mantissa) and an exponent. The IEEE Standard for Floating-Point Arithmetic (IEEE 754) is the most widely used standard for floating point computation"
+    },
+    {
+      "prompt": "Summarize why weight-only post-training quantization is useful for large language models.",
+      "new_tokens": 120,
+      "seconds": 11.350963099999717,
+      "tokens_per_second": 10.571790159374492,
+      "answer": "Weight-only post-training quantization is a technique used to reduce the size of large language models and speed up inference without significantly compromising accuracy. This method involves converting the floating-point weights of a model to lower precision formats, such as 16-bit or 8-bit integers, after the model has been fully trained. The main benefits of this approach include:\n\n\n1. **Reduced Model Size**: By using lower precision weights, the overall model size is significantly reduced, which is particularly beneficial for deployment on devices with limited storage capacity, such"
+    }
+  ],
+  "quantized_generations": [
+    {
+      "prompt": "Explain quantization in deep learning in one concise paragraph.",
+      "new_tokens": 120,
+      "seconds": 11.203760799999145,
+      "tokens_per_second": 10.710689217857022,
+      "answer": "Quantization in deep learning refers to the process of reducing the precision of the numbers used to represent model parameters and activations, typically from floating-point to lower-bit integers. This is done to decrease the model size and speed up inference, making it more suitable for deployment on resource-constrained devices like mobile phones or embedded systems. By using fewer bits, the memory footprint and computational requirements are reduced, which can lead to faster processing times and lower power consumption. However, quantization can introduce quantization error, which may affect the model's accuracy. Techniques such as"
+    },
+    {
+      "prompt": "Give three practical reasons why lower-bit neural network weights can reduce power usage.",
+      "new_tokens": 120,
+      "seconds": 11.81162679999943,
+      "tokens_per_second": 10.159481164779587,
+      "answer": "Lower-bit neural network weights can reduce power usage for several practical reasons:\n\n1. Reduced memory requirements: Lower-bit weights require less memory to store, which can lead to lower power consumption. This is because memory accesses consume power, and fewer memory accesses are needed to store and retrieve lower-bit weights.\n\n2. Faster computation: Lower-bit weights can be processed more quickly by the hardware, which can lead to faster computation times and lower power usage. This is because the hardware can perform operations on lower-bit weights more efficiently, requiring fewer clock"
+    },
+    {
+      "prompt": "What is the difference between exponent bits and mantissa bits in floating point representation?",
+      "new_tokens": 120,
+      "seconds": 13.040728199999648,
+      "tokens_per_second": 9.201940118650985,
+      "answer": "In floating point representation, numbers are represented using a combination of exponent bits and mantissa bits. The exponent bits determine the scale or magnitude of the number, while the mantissa bits represent the precision or significant digits of the number.\n\nThe exponent bits are used to store the exponent value, which is a power of the base (usually 2). The exponent value determines how the number should be scaled. For example, if the exponent value is positive, the number is scaled up by multiplying it with 2 raised to the power of the exponent value. If the exponent"
+    },
+    {
+      "prompt": "Summarize why weight-only post-training quantization is useful for large language models.",
+      "new_tokens": 120,
+      "seconds": 12.589164700000765,
+      "tokens_per_second": 9.532006519860106,
+      "answer": "Weight-only post-training quantization is a technique used to reduce the size of large language models and speed up inference without significantly compromising accuracy. This method involves converting the floating-point weights of a model to lower precision formats, such as 16-bit or 8-bit integers, after the model has been fully trained. The main benefits of this approach include:\n\n\n1. **Model Size Reduction**: By using lower precision weights, the overall model size is significantly reduced, which is particularly beneficial for deployment on devices with limited storage capacity, such"
+    }
+  ],
+  "baseline_losses": [
+    {
+      "text": "Quantization reduces the numerical precision of model weights while trying to preserve the model's behavior.",
+      "tokens": 19,
+      "loss": 2.5233981609344482,
+      "perplexity": 12.470902876178299,
+      "seconds": 1.746576699999423
+    },
+    {
+      "text": "Large language models contain billions of parameters, so weight compression can reduce memory bandwidth and storage cost.",
+      "tokens": 22,
+      "loss": 2.8580362796783447,
+      "perplexity": 17.427271026808704,
+      "seconds": 0.1736468999988574
+    },
+    {
+      "text": "A floating point number uses sign, exponent, and mantissa fields to represent values over a wide dynamic range.",
+      "tokens": 22,
+      "loss": 2.635345458984375,
+      "perplexity": 13.948130137831797,
+      "seconds": 0.17740190000040457
+    },
+    {
+      "text": "Post-training quantization changes a trained model after learning is complete and avoids expensive retraining.",
+      "tokens": 20,
+      "loss": 4.012147426605225,
+      "perplexity": 55.26542166484365,
+      "seconds": 0.11195649999899615
+    },
+    {
+      "text": "Transformer language models rely heavily on linear projections in attention and feed-forward layers.",
+      "tokens": 18,
+      "loss": 2.702061891555786,
+      "perplexity": 14.91044376964084,
+      "seconds": 0.16627929999958724
+    }
+  ],
+  "quantized_losses": [
+    {
+      "text": "Quantization reduces the numerical precision of model weights while trying to preserve the model's behavior.",
+      "tokens": 19,
+      "loss": 2.6190273761749268,
+      "perplexity": 13.722370387935971,
+      "seconds": 0.17962660000011965
+    },
+    {
+      "text": "Large language models contain billions of parameters, so weight compression can reduce memory bandwidth and storage cost.",
+      "tokens": 22,
+      "loss": 2.8034286499023438,
+      "perplexity": 16.50112647688213,
+      "seconds": 0.10059750000073109
+    },
+    {
+      "text": "A floating point number uses sign, exponent, and mantissa fields to represent values over a wide dynamic range.",
+      "tokens": 22,
+      "loss": 2.6584272384643555,
+      "perplexity": 14.273822117313957,
+      "seconds": 0.14035619999958726
+    },
+    {
+      "text": "Post-training quantization changes a trained model after learning is complete and avoids expensive retraining.",
+      "tokens": 20,
+      "loss": 3.9741411209106445,
+      "perplexity": 53.204401128792256,
+      "seconds": 0.10842039999988629
+    },
+    {
+      "text": "Transformer language models rely heavily on linear projections in attention and feed-forward layers.",
+      "tokens": 18,
+      "loss": 2.7215993404388428,
+      "perplexity": 15.204620173345358,
+      "seconds": 0.1507978000008734
+    }
+  ]
+}

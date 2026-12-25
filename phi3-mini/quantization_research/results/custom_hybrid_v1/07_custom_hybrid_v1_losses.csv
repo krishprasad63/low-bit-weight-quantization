@@ -1,0 +1,7 @@
+text,tokens,loss,perplexity,seconds,tokens_per_second_loss_eval
+Quantization reduces the numerical precision of model weights while trying to preserve the model's behavior.,19,2.637098550796509,13.972603936711213,1.8580234999999448,10.225920178082013
+"Large language models contain billions of parameters, so weight compression can reduce memory bandwidth and storage cost.",22,2.7736315727233887,16.016694311059926,0.09235459999945306,238.2122817935467
+"A floating point number uses sign, exponent, and mantissa fields to represent values over a wide dynamic range.",22,2.656909227371216,14.252170734675596,0.11726690000068629,187.6062213623047
+Post-training quantization changes a trained model after learning is complete and avoids expensive retraining.,20,3.9782097339630127,53.42131021000881,0.06741980000060721,296.6487589672451
+Transformer language models rely heavily on linear projections in attention and feed-forward layers.,18,2.7430827617645264,15.534801447183538,0.14152949999970588,127.18196559754261
+Activation-aware quantization protects channels that strongly influence model outputs.,15,4.379620552062988,79.80774477485643,0.318813400000181,47.04946529848333

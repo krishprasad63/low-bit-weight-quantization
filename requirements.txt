@@ -1,0 +1,17 @@
+torch
+torchvision
+timm
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+nvidia-ml-py
+jinja2
+jupyter
+transformers>=4.41.2
+accelerate
+safetensors
+huggingface_hub
+reportlab
+sentencepiece

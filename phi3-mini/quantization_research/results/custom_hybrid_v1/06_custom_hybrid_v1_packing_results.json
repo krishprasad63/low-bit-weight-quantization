@@ -1,0 +1,71 @@
+{
+  "manifest_path": "phi3-mini/quantized_models/phi3_custom_hybrid_v1_packed/manifest.json",
+  "artifact_dir": "phi3-mini/quantized_models/phi3_custom_hybrid_v1_packed",
+  "model_files_dir": "phi3-mini/quantized_models/phi3_custom_hybrid_v1_packed/model_files",
+  "runtime_file": "phi3-mini/quantized_models/phi3_custom_hybrid_v1_packed/runtime_code/phi3_custom_quant_runtime.py",
+  "recipe_path": "phi3-mini/quantization_research/results/custom_hybrid_v1/custom_hybrid_v1_recipe.json",
+  "device": "cuda:0",
+  "candidate_counts": {
+    "cf10_e5m4": 129
+  },
+  "size_summary": {
+    "source_safetensors_gib": 7.117336504161358,
+    "artifact_total_gib": 4.520199717022479,
+    "linear_shards_gib": 4.333767936564982,
+    "passthrough_state_gib": 0.18386617116630077,
+    "model_files_gib": 0.002408824861049652,
+    "runtime_code_gib": 1.6666948795318604e-05,
+    "artifact_reduction_vs_source_percent": 36.49029079375954,
+    "linear_payload_plus_scale_gib": 4.3334197998046875,
+    "linear_payload_plus_scale_reduction_vs_bf16_percent": 37.5
+  },
+  "linear_summary": {
+    "linear_layers": 129,
+    "linear_params": 3722379264,
+    "effective_payload_plus_scale_bits_per_linear_weight": 10.0,
+    "linear_payload_plus_scale_compression_vs_bf16_percent": 37.5
+  },
+  "verification": [
+    {
+      "state_key": "lm_head.weight",
+      "candidate": "cf10_e5m4",
+      "shape": [
+        32064,
+        3072
+      ],
+      "mae": 0.00042084959568455815,
+      "mse": 4.028198645755765e-07,
+      "max_abs_error": 0.01171875,
+      "source_mean_abs": 0.03736715763807297,
+      "relative_mae": 0.011262553061956653
+    },
+    {
+      "state_key": "model.layers.21.mlp.down_proj.weight",
+      "candidate": "cf10_e5m4",
+      "shape": [
+        3072,
+        8192
+      ],
+      "mae": 0.000369187502656132,
+      "mse": 3.0722785027137434e-07,
+      "max_abs_error": 0.03125,
+      "source_mean_abs": 0.0327446311712265,
+      "relative_mae": 0.01127474915549732
+    },
+    {
+      "state_key": "model.layers.21.mlp.gate_up_proj.weight",
+      "candidate": "cf10_e5m4",
+      "shape": [
+        16384,
+        3072
+      ],
+      "mae": 0.00035433744778856635,
+      "mse": 2.861174834833946e-07,
+      "max_abs_error": 0.0078125,
+      "source_mean_abs": 0.03142933547496796,
+      "relative_mae": 0.011274099258621169
+    }
+  ],
+  "packing_summary_csv": "phi3-mini/quantization_research/results/custom_hybrid_v1/06_custom_hybrid_v1_packing_summary.csv",
+  "verify_csv": "phi3-mini/quantization_research/results/custom_hybrid_v1/06_custom_hybrid_v1_shard_verification.csv"
+}

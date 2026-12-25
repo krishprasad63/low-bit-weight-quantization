@@ -1,0 +1,18 @@
+# datasets and trained weights (too large for GitHub)
+data/
+*.pth
+*.npz
+*.tar.gz
+*_ckpts/
+*_checkpoints/
+.ipynb_checkpoints/
+__pycache__/
+
+# Phi-3 Mini weights, packed models and caches
+*.safetensors
+*.pt
+Phi-3-mini-4k-instruct/
+quantized_models/
+huggingface_cache/
+pip_cache/
+activation_channel_stats.csv

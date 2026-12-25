@@ -1,0 +1,182 @@
+{
+  "method": {
+    "name": "Phi3 Custom Hybrid V1",
+    "principles": [
+      "activation-aware scoring like AWQ",
+      "NF4/INT4/block-FP4/FP6/FP8/custom-float candidate comparison",
+      "layer sensitivity ranking before artifact creation",
+      "estimated bit-budget and storage accounting before packing",
+      "modern methods are benchmarks and ingredients, not automatic claims",
+      "standalone packed artifact requirement for later notebooks"
+    ],
+    "not_claimed_yet": [
+      "not final best method",
+      "not a speedup kernel",
+      "not a large-benchmark result yet"
+    ]
+  },
+  "references": {
+    "GPTQ": "https://arxiv.org/abs/2210.17323",
+    "AWQ": "https://arxiv.org/abs/2306.00978",
+    "QLoRA_NF4": "https://arxiv.org/abs/2305.14314",
+    "HQQ": "https://github.com/dropbox/hqq",
+    "AQLM": "https://arxiv.org/abs/2401.06118",
+    "QuIP_sharp": "https://arxiv.org/abs/2402.04396",
+    "SpinQuant": "https://arxiv.org/abs/2405.16406",
+    "VPTQ": "https://arxiv.org/abs/2409.17066",
+    "SignRound_AutoRound": "https://arxiv.org/abs/2309.05516",
+    "D2Quant": "https://arxiv.org/html/2602.02546v2",
+    "OffQ": "https://arxiv.org/html/2606.07116v1",
+    "ReSpinQuant": "https://arxiv.org/html/2604.11080v1",
+    "NVIDIA_NVFP4": "https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/",
+    "OCP_MXFP4": "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf"
+  },
+  "model_dir": "phi3-mini/Phi-3-mini-4k-instruct",
+  "result_dir": "phi3-mini/quantization_research/results/custom_hybrid_v1",
+  "device": "cuda:0",
+  "calibration_prompts": 12,
+  "linear_layers_scored": 129,
+  "candidate_summary": [
+    {
+      "candidate": "block_fp6_e3m2_g64",
+      "estimated_bits_per_weight": 6.25,
+      "weighted_mse": 1.6331366137015973e-05,
+      "mse": 1.6343743034441957e-05,
+      "mae": 0.002683755901981463,
+      "relative_mae": 0.0885527460185557,
+      "zero_fraction": 0.2438820818828982,
+      "seconds": 0.2652119798449842
+    },
+    {
+      "candidate": "cf10_e5m4",
+      "estimated_bits_per_weight": 10.0,
+      "weighted_mse": 2.9682390628425686e-07,
+      "mse": 2.7712492493029714e-07,
+      "mae": 0.0003435605580335512,
+      "relative_mae": 0.011272036913938466,
+      "zero_fraction": 0.0006678223351825231,
+      "seconds": 0.8187093643410035
+    },
+    {
+      "candidate": "cf6_e4m1",
+      "estimated_bits_per_weight": 6.0,
+      "weighted_mse": 1.9812702520038886e-05,
+      "mse": 1.869266059854503e-05,
+      "mae": 0.003167235711228478,
+      "relative_mae": 0.10492590236777044,
+      "zero_fraction": 0.1499590974214465,
+      "seconds": 0.8108021806201577
+    },
+    {
+      "candidate": "cf8_e5m2",
+      "estimated_bits_per_weight": 8.0,
+      "weighted_mse": 4.513630365851381e-06,
+      "mse": 4.255671187767676e-06,
+      "mae": 0.0013685464581958372,
+      "relative_mae": 0.04490114521322864,
+      "zero_fraction": 0.000635937678396644,
+      "seconds": 0.8216429062015164
+    },
+    {
+      "candidate": "fp8_e4m3",
+      "estimated_bits_per_weight": 8.0,
+      "weighted_mse": 4.303683725492749e-06,
+      "mse": 4.195745867234158e-06,
+      "mae": 0.0012948030873035738,
+      "relative_mae": 0.043788734503351856,
+      "zero_fraction": 0.16568397089492443,
+      "seconds": 0.8149904999999441
+    },
+    {
+      "candidate": "int4_absmax_g128",
+      "estimated_bits_per_weight": 4.125,
+      "weighted_mse": 1.943900543108245e-05,
+      "mse": 1.9364645577861805e-05,
+      "mae": 0.003652576339077349,
+      "relative_mae": 0.12057425781848584,
+      "zero_fraction": 0.0,
+      "seconds": 0.6535380844960214
+    },
+    {
+      "candidate": "mxfp4_proxy_e2m1_g32",
+      "estimated_bits_per_weight": 4.25,
+      "weighted_mse": 2.4311009298777885e-05,
+      "mse": 2.1891634174227324e-05,
+      "mae": 0.003269289894563745,
+      "relative_mae": 0.10747910740004471,
+      "zero_fraction": 0.08100655692261319,
+      "seconds": 0.4250425860464443
+    },
+    {
+      "candidate": "nf4_absmax_g128",
+      "estimated_bits_per_weight": 4.125,
+      "weighted_mse": 1.4204498552845867e-05,
+      "mse": 1.4265529752399094e-05,
+      "mae": 0.002974775081045579,
+      "relative_mae": 0.09796918314919001,
+      "zero_fraction": 0.09981054639400438,
+      "seconds": 0.6501491224805581
+    },
+    {
+      "candidate": "nf4_absmax_g64",
+      "estimated_bits_per_weight": 4.25,
+      "weighted_mse": 1.29532575595145e-05,
+      "mse": 1.3067298485027073e-05,
+      "mae": 0.002803809470641463,
+      "relative_mae": 0.09221633543822659,
+      "zero_fraction": 0.09059919318718504,
+      "seconds": 0.5360335914729502
+    },
+    {
+      "candidate": "nvfp4_proxy_e2m1_g16",
+      "estimated_bits_per_weight": 5.0,
+      "weighted_mse": 1.3269002019742332e-05,
+      "mse": 1.350194465110041e-05,
+      "mae": 0.0026235060076871815,
+      "relative_mae": 0.08611580866364683,
+      "zero_fraction": 0.06920286914867949,
+      "seconds": 0.2870452945737284
+    }
+  ],
+  "recipe_summary": {
+    "cf10_e5m4": 129
+  },
+  "recipe_summary_by_role": [
+    {
+      "layer_role": "down_proj",
+      "chosen_candidate": "cf10_e5m4",
+      "count": 32,
+      "sum": 805306368
+    },
+    {
+      "layer_role": "lm_head",
+      "chosen_candidate": "cf10_e5m4",
+      "count": 1,
+      "sum": 98500608
+    },
+    {
+      "layer_role": "o_proj",
+      "chosen_candidate": "cf10_e5m4",
+      "count": 32,
+      "sum": 301989888
+    },
+    {
+      "layer_role": "other",
+      "chosen_candidate": "cf10_e5m4",
+      "count": 64,
+      "sum": 2516582400
+    }
+  ],
+  "estimated_linear_storage": {
+    "linear_params": 3722379264,
+    "bf16_bytes_estimate": 7444758528.0,
+    "quant_payload_bytes_estimate": 4652974080.0,
+    "estimated_avg_bits_per_linear_weight": 10.0,
+    "estimated_reduction_vs_bf16_percent": 37.5
+  },
+  "recipe_path": "phi3-mini/quantization_research/results/custom_hybrid_v1/custom_hybrid_v1_recipe.json",
+  "recipe_summary_path": "phi3-mini/quantization_research/results/custom_hybrid_v1/custom_hybrid_v1_layer_recipe_summary.csv",
+  "activation_stats_path": "phi3-mini/quantization_research/results/custom_hybrid_v1/activation_channel_stats.csv",
+  "activation_summary_path": "phi3-mini/quantization_research/results/custom_hybrid_v1/activation_layer_summary.csv",
+  "candidate_scores_path": "phi3-mini/quantization_research/results/custom_hybrid_v1/candidate_layer_scores.csv"
+}

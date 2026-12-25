@@ -1,0 +1,206 @@
+{
+  "artifact": {
+    "artifact_dir": "phi3-mini/quantized_models/phi3_custom_hybrid_4bit_packed",
+    "manifest_path": "phi3-mini/quantized_models/phi3_custom_hybrid_4bit_packed/manifest.json",
+    "model_files_dir": "phi3-mini/quantized_models/phi3_custom_hybrid_4bit_packed/model_files",
+    "runtime_file": "phi3-mini/quantized_models/phi3_custom_hybrid_4bit_packed/runtime_code/phi3_custom_quant_runtime.py",
+    "format_name": "phi3_custom_hybrid_4bit_packed",
+    "candidate_counts": {
+      "nf4_absmax_g64": 128
+    }
+  },
+  "device": {
+    "dequantization_device": "cpu",
+    "evaluation_device": "cpu",
+    "custom_load_seconds": 62.69774570000027
+  },
+  "size_summary": {
+    "artifact_total_gib_now": 2.1632463233545423,
+    "artifact_total_gib_at_packing": 2.1632463224232197,
+    "source_safetensors_gib": 7.117336504161358,
+    "artifact_reduction_vs_source_percent": 69.60595691815699,
+    "linear_params": 3623878656,
+    "effective_payload_plus_scale_bits_per_linear_weight": 4.25,
+    "linear_payload_plus_scale_compression_vs_bf16_percent": 73.4375,
+    "passthrough_state_gib": 0.3673381097614765,
+    "candidate_counts": {
+      "nf4_absmax_g64": 128
+    }
+  },
+  "provenance_audit": {
+    "audited_weight": "model.layers.21.mlp.down_proj.weight",
+    "packed_shard": "phi3-mini/quantized_models/phi3_custom_hybrid_4bit_packed/linear_layers/model.layers.21.mlp.down_proj.pt",
+    "loaded_vs_packed_max_diff": 0.0,
+    "passes": true
+  },
+  "custom_summary": {
+    "loss": {
+      "mean_loss": 3.5749038457870483,
+      "mean_perplexity": 49.47415240480058,
+      "mean_loss_eval_tokens_per_second": 4.3696749123600895,
+      "total_seconds": 27.719047199999295
+    },
+    "generation": {
+      "mean_tokens_per_second": 1.926830224972273,
+      "total_new_tokens": 600,
+      "total_seconds": 311.4321276999999
+    }
+  },
+  "custom_losses": [
+    {
+      "text": "Quantization reduces the numerical precision of model weights while trying to preserve the model's behavior.",
+      "tokens": 19,
+      "loss": 2.90073561668396,
+      "perplexity": 18.187519492504467,
+      "seconds": 7.229690199999823,
+      "tokens_per_second_loss_eval": 2.628051752480413
+    },
+    {
+      "text": "Large language models contain billions of parameters, so weight compression can reduce memory bandwidth and storage cost.",
+      "tokens": 22,
+      "loss": 3.1841623783111572,
+      "perplexity": 24.147053836555955,
+      "seconds": 4.555179099999805,
+      "tokens_per_second_loss_eval": 4.829667399905515
+    },
+    {
+      "text": "A floating point number uses sign, exponent, and mantissa fields to represent values over a wide dynamic range.",
+      "tokens": 22,
+      "loss": 2.7768712043762207,
+      "perplexity": 16.06866664107141,
+      "seconds": 4.424131400000078,
+      "tokens_per_second_loss_eval": 4.972727527939068
+    },
+    {
+      "text": "Post-training quantization changes a trained model after learning is complete and avoids expensive retraining.",
+      "tokens": 20,
+      "loss": 4.153247833251953,
+      "perplexity": 63.640358280358356,
+      "seconds": 4.289353299999675,
+      "tokens_per_second_loss_eval": 4.662707546147228
+    },
+    {
+      "text": "Transformer language models rely heavily on linear projections in attention and feed-forward layers.",
+      "tokens": 18,
+      "loss": 3.475051164627075,
+      "perplexity": 32.299481085238746,
+      "seconds": 3.8445842999999513,
+      "tokens_per_second_loss_eval": 4.681910603442933
+    },
+    {
+      "text": "Activation-aware quantization protects channels that strongly influence model outputs.",
+      "tokens": 15,
+      "loss": 4.959354877471924,
+      "perplexity": 142.50183509307456,
+      "seconds": 3.376108899999963,
+      "tokens_per_second_loss_eval": 4.4429846442453815
+    }
+  ],
+  "custom_generations": [
+    {
+      "prompt": "Explain quantization in deep learning in one concise paragraph.",
+      "new_tokens": 120,
+      "seconds": 61.868107400000554,
+      "tokens_per_second": 1.9396100033278039,
+      "answer": "Quantization in deep learning refers to the process of reducing the precision of the weights and activations within a neural network model. Typically, deep learning models use 32-bit floating-point numbers to represent these values, which can be computationally intensive and require significant memory. By converting these numbers to lower-bit representations, such as 16-bit or even 8-bit integers, quantization aims to decrease the model size and speed up inference, making it more suitable for deployment on resource-constrained devices like mobile phones or embedded systems. This process,"
+    },
+    {
+      "prompt": "Give three practical reasons why lower-bit neural network weights can reduce power usage.",
+      "new_tokens": 120,
+      "seconds": 61.964870200000405,
+      "tokens_per_second": 1.9365811565921625,
+      "answer": "Lower-bit neural network weights can reduce power usage for several practical reasons:\n\n1. Reduced Memory Access: Lower-bit weights require less memory to store, which can reduce the power consumption associated with memory access. This is because lower-bit weights can be represented using fewer bits, which means that less energy is required to read and write the weights during training or inference.\n\n2. Faster Computation: Lower-bit weights can be processed more quickly by the hardware, which can reduce the overall power consumption of the system. This is because lower-bit weights can be"
+    },
+    {
+      "prompt": "What is the difference between exponent bits and mantissa bits in floating point representation?",
+      "new_tokens": 120,
+      "seconds": 61.43453729999965,
+      "tokens_per_second": 1.953298669997482,
+      "answer": "In floating point representation, the number is divided into two main parts: the exponent and the mantissa (also known as the significand).\n\n\nThe exponent bits determine the range of the number. They are used to scale the number up or down by powers of the base (usually 2 in binary systems). The exponent bits are stored in a biased form, which means a certain value (the bias) is subtracted from the actual exponent to get the stored exponent.\n\n\nThe mantissa bits represent the precision of the number. They hold the significant digits of the number"
+    },
+    {
+      "prompt": "Summarize why weight-only post-training quantization is useful for large language models.",
+      "new_tokens": 120,
+      "seconds": 62.74629409999943,
+      "tokens_per_second": 1.9124635442015863,
+      "answer": "Weight-only post-training quantization (PTQ) is a technique used to reduce the size of large language models, making them more efficient for deployment, especially on devices with limited computational resources. The primary reason for its usefulness lies in the following aspects:\n\n\n1. **Model Size Reduction**: PTQ converts floating-point weights to lower-precision representations, such as integers, which can significantly reduce the model size. This is particularly beneficial for large language models that can have millions or even billions of parameters.\n\n\n2. **"
+    },
+    {
+      "prompt": "Give a careful warning about evaluating a quantized LLM only with reconstruction error.",
+      "new_tokens": 120,
+      "seconds": 63.41831869999987,
+      "tokens_per_second": 1.89219775074233,
+      "answer": "Evaluating a quantized Large Language Model (LLM) solely based on reconstruction error may not provide a comprehensive understanding of its performance and capabilities. While reconstruction error can offer insights into the model' compositional structure and its ability to capture the original data distribution, it is crucial to consider other factors as well. Here are some points to keep in mind:\n\n1. Loss of information: Quantization involves reducing the precision of the model's parameters, which can lead to a loss of information. This loss may affect the model's ability to"
+    }
+  ],
+  "comparison_table": [
+    {
+      "variant": "BF16 baseline (Notebook 02 report)",
+      "mean_loss": 2.946197843551636,
+      "mean_perplexity": 22.804433895060658,
+      "mean_tokens_per_second": 10.002540948196398,
+      "artifact_gib": 7.117336504161358,
+      "artifact_reduction_vs_source_percent": 0.0,
+      "loss_delta_vs_bf16": 0.0,
+      "perplexity_delta_vs_bf16": 0.0,
+      "tokens_per_second_delta_percent_vs_bf16": 0.0
+    },
+    {
+      "variant": "10-bit paper in-memory simulation (Notebook 02 report)",
+      "mean_loss": 2.9553247451782227,
+      "mean_perplexity": 22.581268056853936,
+      "mean_tokens_per_second": 9.901029255286925,
+      "artifact_gib": NaN,
+      "artifact_reduction_vs_source_percent": NaN,
+      "loss_delta_vs_bf16": 0.009126901626586914,
+      "perplexity_delta_vs_bf16": -0.22316583820672165,
+      "tokens_per_second_delta_percent_vs_bf16": -1.0148590586652524
+    },
+    {
+      "variant": "10-bit paper packed artifact (Notebook 04 report)",
+      "mean_loss": 2.9577863693237303,
+      "mean_perplexity": 22.639516127927816,
+      "mean_tokens_per_second": 9.484792662759602,
+      "artifact_gib": 4.517584792338312,
+      "artifact_reduction_vs_source_percent": 36.52703100806075,
+      "loss_delta_vs_bf16": 0.01158852577209446,
+      "perplexity_delta_vs_bf16": -0.16491776713284167,
+      "tokens_per_second_delta_percent_vs_bf16": -5.176167616990887
+    },
+    {
+      "variant": "Custom Hybrid V1 packed artifact (Notebook 07 report)",
+      "mean_loss": 3.194758733113607,
+      "mean_perplexity": 32.16755423574926,
+      "mean_tokens_per_second": 12.783710021064005,
+      "artifact_gib": 4.520212246105075,
+      "artifact_reduction_vs_source_percent": 36.49011475764563,
+      "loss_delta_vs_bf16": 0.2485608895619711,
+      "perplexity_delta_vs_bf16": 9.3631203406886,
+      "tokens_per_second_delta_percent_vs_bf16": 27.804625717319283
+    },
+    {
+      "variant": "Custom Hybrid 4-bit packed artifact (Notebook 09 eval)",
+      "mean_loss": 3.5749038457870483,
+      "mean_perplexity": 49.47415240480058,
+      "mean_tokens_per_second": 1.926830224972273,
+      "artifact_gib": 2.1632463233545423,
+      "artifact_reduction_vs_source_percent": 69.60595691815699,
+      "loss_delta_vs_bf16": 0.6287060022354125,
+      "perplexity_delta_vs_bf16": 26.66971850973992,
+      "tokens_per_second_delta_percent_vs_bf16": -80.73659248233612
+    }
+  ],
+  "global_reconstruction_errors": {
+    "mse": 1.302573994799161e-05,
+    "mae": 0.002798892247483309,
+    "relative_mae": 0.09221772240198492,
+    "max_abs_error": 0.07814598083496094,
+    "zero_fraction": 0.09062088723294437
+  },
+  "outputs": {
+    "losses_csv": "phi3-mini/quantization_research/results/custom_hybrid_4bit/09_custom_hybrid_4bit_losses.csv",
+    "generations_csv": "phi3-mini/quantization_research/results/custom_hybrid_4bit/09_custom_hybrid_4bit_generations.csv",
+    "comparison_csv": "phi3-mini/quantization_research/results/custom_hybrid_4bit/09_custom_hybrid_4bit_comparison.csv",
+    "layer_errors_csv": "phi3-mini/quantization_research/results/custom_hybrid_4bit/09_custom_hybrid_4bit_layer_errors.csv"
+  }
+}
